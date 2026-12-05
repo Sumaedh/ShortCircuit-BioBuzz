@@ -19,8 +19,8 @@ public class IntakeTransferArm {
 
 
     //TODO: FIND THIS
-    public double SHOT_BLOCKED = 0.04;
-    public double SHOT_OPEN = 0.1;
+    public double SHOT_BLOCKED = 0.23;
+    public double SHOT_OPEN = 0;
 
     public void initIntakeTransfer(HardwareMap hwMap) {
         rightIntakeMotor = hwMap.get(DcMotorEx.class, "rightIntakeMotor");
@@ -39,8 +39,8 @@ public class IntakeTransferArm {
     }
 
     public void intakeOn() {
-        leftIntakeMotor.setPower(0.8);
-        rightIntakeMotor.setPower(0.17);
+        leftIntakeMotor.setPower(1);
+        rightIntakeMotor.setPower(1);
     }
 
     public void intakeOff() {
@@ -49,8 +49,8 @@ public class IntakeTransferArm {
     }
 
     public void intakeReverse() {
-        leftIntakeMotor.setPower(-0.5);
-        rightIntakeMotor.setPower(-0.5);
+        leftIntakeMotor.setPower(-1);
+        rightIntakeMotor.setPower(-1);
     }
 
     public void transferShoot(){
@@ -64,7 +64,7 @@ public class IntakeTransferArm {
     }
 
     public void intakeFlower() {
-         arm.setPosition(ARM_INTAKE_FLOWER);
+        arm.setPosition(ARM_INTAKE_FLOWER);
     }
 
     public void armBlock() {

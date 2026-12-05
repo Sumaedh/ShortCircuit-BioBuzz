@@ -1,3 +1,4 @@
+/*
 package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.robotcore.hardware.DigitalChannel;
@@ -30,3 +31,4 @@ public class BallSensors {
         return FULL_REQUIRES_BOTH ? firstFull && secondFull : firstFull || secondFull;
     }
 }
+*/
