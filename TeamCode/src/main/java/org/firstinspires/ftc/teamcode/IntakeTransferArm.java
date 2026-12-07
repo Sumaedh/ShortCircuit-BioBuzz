@@ -39,8 +39,8 @@ public class IntakeTransferArm {
     }
 
     public void intakeOn() {
-        leftIntakeMotor.setPower(1);
-        rightIntakeMotor.setPower(1);
+        leftIntakeMotor.setPower(0.7);
+        rightIntakeMotor.setPower(0.7);
     }
 
     public void intakeOff() {
@@ -49,8 +49,8 @@ public class IntakeTransferArm {
     }
 
     public void intakeReverse() {
-        leftIntakeMotor.setPower(-1);
-        rightIntakeMotor.setPower(-1);
+        leftIntakeMotor.setPower(-0.7);
+        rightIntakeMotor.setPower(-0.7);
     }
 
     public void transferShoot(){

@@ -8,7 +8,7 @@ public class Pitch {
     Servo pitchServo;
 
     //TODO: FIND THIS
-    public double POS_DOWN = 0.67;
+    public double POS_DOWN = 0.52;
 
     public void initPitch(HardwareMap hwMap) {
         pitchServo = hwMap.get(Servo.class, "pitchServo");
@@ -20,6 +20,6 @@ public class Pitch {
     }
 
     public void pitchForShoot() {
-        pitchServo.setPosition(0.67);
+        pitchServo.setPosition(0.52);
     }
 }

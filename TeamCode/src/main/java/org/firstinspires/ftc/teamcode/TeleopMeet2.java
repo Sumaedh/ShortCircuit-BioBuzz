@@ -29,6 +29,11 @@ public class TeleopMeet2 extends OpMode {
     }
 
     @Override
+    public void start() {
+        ita.stopShoot();
+    }
+
+    @Override
     public void loop() {
 
         //DRIVETRAIN

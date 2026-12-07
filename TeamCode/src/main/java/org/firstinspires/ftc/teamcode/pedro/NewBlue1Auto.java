@@ -22,8 +22,10 @@ import org.firstinspires.ftc.teamcode.IntakeTransferArm;
 import org.firstinspires.ftc.teamcode.Pitch;
 import org.firstinspires.ftc.teamcode.Shooter;
 
-//@Autonomous
+@Autonomous
 public class NewBlue1Auto extends OpMode {
+
+    // LENGTH : 11.81, WIDTH: 12.63
 
     // SETUP
     private Follower follower;
@@ -35,7 +37,7 @@ public class NewBlue1Auto extends OpMode {
     // POSE CREATIONS
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose startPose = poseFactory.of(84.1, 129.5, 270);
+    private final Pose startPose = poseFactory.of(84, 135, 270);
     private final Pose startShot = startPose;
 
     private final Pose sideControl1 = poseFactory.of(93.5, 117.5, 0);
@@ -45,7 +47,7 @@ public class NewBlue1Auto extends OpMode {
 
     private final Pose farShotControl1 = poseFactory.of(117.5, 83.5, 0);
     private final Pose farShotControl2 = poseFactory.of(117.5, 27.5, 0);
-    private final Pose farShot = poseFactory.of(84.1, 13.5, 90);
+    private final Pose farShot = poseFactory.of(81.9, 6.4, 90);
 
     private final Pose endControl1 = poseFactory.of(84.1, 22.0, 0);
     private final Pose endControl2 = poseFactory.of(88.0, 30.0, 0);
@@ -125,38 +127,38 @@ public class NewBlue1Auto extends OpMode {
     public Command autoRoutine() {
         return sequential(
                 // shoot preload
-                activateShooter,
-                waitForShooter,
-                continueShoot,
-                transferToShoot,
-                pause,
-                dectivateShooter,
+                //activateShooter,
+                //waitForShooter,
+                //continueShoot,
+                //transferToShoot,
+                //pause,
+                //dectivateShooter,
                 follow(follower, toSideFlower()),
-                armDown,
-                intakeOn,
+                //armDown,
+                //intakeOn,
                 follow(follower, intakeSideFlower()),
-                pause,
-                stopIntake,
+                //pause,
+                //stopIntake,
                 followAndPrepArm(toFarShot()),
-                waitForShooter,
-                continueShoot,
-                transferToShoot,
-                pause,
-                dectivateShooter,
+                //waitForShooter,
+                //continueShoot,
+                //transferToShoot,
+                //pause,
+                //dectivateShooter,
                 follow(follower, toEndFlower()),
                 follow(follower, intakeEndFlower()),
-                armDown,
-                intakeOn,
+                //armDown,
+                //intakeOn,
                 follow(follower, backOutOfEndFlower()),
-                stopIntake,
-                armUp,
-                activateShooter,
+                //stopIntake,
+                //armUp,
+                //activateShooter,
                 follow(follower, backToFarShot()),
-                waitForShooter,
-                continueShoot,
-                transferToShoot,
-                pause,
-                dectivateShooter,
+                //waitForShooter,
+                //continueShoot,
+                //transferToShoot,
+                //pause,
+                //dectivateShooter,
                 follow(follower, toGarden()),
                 follow(follower, toPark())
 

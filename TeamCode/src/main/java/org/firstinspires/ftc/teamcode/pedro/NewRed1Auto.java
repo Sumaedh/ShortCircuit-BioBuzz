@@ -35,7 +35,7 @@ public class NewRed1Auto extends OpMode {
     private final PoseFactory poseFactory =
             PoseFactory.degrees().mirrorX(70.75).mirrorY(70.75);
 
-    private final Pose startPose = poseFactory.of(84.1, 129.5, 270);
+    private final Pose startPose = poseFactory.of(84, 135, 270);
     private final Pose startShot = startPose;
 
     private final Pose sideControl1 = poseFactory.of(93.5, 117.5, 0);
@@ -45,7 +45,7 @@ public class NewRed1Auto extends OpMode {
 
     private final Pose farShotControl1 = poseFactory.of(117.5, 83.5, 0);
     private final Pose farShotControl2 = poseFactory.of(117.5, 27.5, 0);
-    private final Pose farShot = poseFactory.of(84.1, 13.5, 90);
+    private final Pose farShot = poseFactory.of(81.9, 6.4, 90);
 
     private final Pose endControl1 = poseFactory.of(84.1, 22.0, 0);
     private final Pose endControl2 = poseFactory.of(88.0, 30.0, 0);
