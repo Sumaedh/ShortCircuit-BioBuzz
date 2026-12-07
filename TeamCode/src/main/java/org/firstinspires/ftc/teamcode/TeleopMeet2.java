@@ -4,10 +4,8 @@ import com.pedropathing.follower.Follower;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.jetbrains.annotations.TestOnly;
-
-@TeleOp(name = "TeleopMeet1")
-public class TeleopMeet1 extends OpMode {
+@TeleOp(name = "TeleopMeet2")
+public class TeleopMeet2 extends OpMode {
     Drivetrain dt = new Drivetrain();
     IntakeTransferArm ita = new IntakeTransferArm();
     Shooter shooter = new Shooter();

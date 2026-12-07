@@ -15,8 +15,8 @@ import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.Servo;
 
 @Configurable
-@TeleOp(name = "TeleopMeet1TESTING")
-public class TeleopMeet1Test extends OpMode {
+@TeleOp(name = "TeleopMeet2TESTING")
+public class TeleopMeet2Test extends OpMode {
     Drivetrain dt = new Drivetrain();
 
     private TelemetryManager panelsTelemetry;
@@ -228,7 +228,7 @@ public class TeleopMeet1Test extends OpMode {
          */
 
 
-
+        //Pitch 0.67
         // INTAKE
         if (gamepad1.aWasPressed()) {
             intakeOn();
