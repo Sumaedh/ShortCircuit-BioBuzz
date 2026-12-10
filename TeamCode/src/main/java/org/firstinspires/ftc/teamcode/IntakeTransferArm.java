@@ -14,7 +14,7 @@ public class IntakeTransferArm {
 
 
     public double ARM_UP = 0.0;
-    public double ARM_INTAKE_FLOWER = 0.46;
+    public double ARM_INTAKE_FLOWER = 0.47;
     public double ARM_BLOCK = 0.25;
 
 

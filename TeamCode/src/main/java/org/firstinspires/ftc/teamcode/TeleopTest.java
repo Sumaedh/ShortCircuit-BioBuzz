@@ -20,6 +20,7 @@ public class TeleopTest extends OpMode {
 
     public static double shooterPower = 0;
 
+    public static double stopperPos = 0;
     public static double intakeMotorPower = 0.0;
     public static double armPos = 0.0;
     public static double pitchPos = 0.0;
@@ -33,6 +34,7 @@ public class TeleopTest extends OpMode {
     Servo shotStopper;
 
     // 0.32 for arm
+
 
 
     private void applyShooterPIDF() {
@@ -86,6 +88,7 @@ public class TeleopTest extends OpMode {
 
         arm.setPosition(armPos);
         pitchServo.setPosition(pitchPos);
+        shotStopper.setPosition(stopperPos);
 
         sendTestingTelemetry();
     }

@@ -48,4 +48,7 @@ dependencies {
     implementation 'com.pedropathing:telemetry:1.0.0'
     implementation 'com.pedropathing.ivy:pedro:1.1.1'
     implementation 'com.skeletonarmyftc.marrow:core:1.2.3'
+
+    implementation 'org.ftclib.ftclib:core:2.1.1'
+
 }

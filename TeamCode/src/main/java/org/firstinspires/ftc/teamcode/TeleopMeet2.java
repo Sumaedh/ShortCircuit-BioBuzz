@@ -1,8 +1,11 @@
 package org.firstinspires.ftc.teamcode;
 
 import com.pedropathing.follower.Follower;
+import com.pedropathing.follower.ManualDrive;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
+import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @TeleOp(name = "TeleopMeet2")
 public class TeleopMeet2 extends OpMode {
@@ -37,22 +40,30 @@ public class TeleopMeet2 extends OpMode {
     public void loop() {
 
         //DRIVETRAIN
+
+        /*
+        ManualDrive.driveOrHold(
+                follower,
+                -gamepad1.left_stick_y,
+                -gamepad1.left_stick_x,
+                -gamepad1.right_stick_x
+        );
+
+        follower.update();
+
+         */
+
+
         if (gamepad1.left_trigger > 0.75) {
             dt.driveMecanumSlower(gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
         } else {
             dt.driveMecanum(gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
         }
 
+
+
         pitch.pitchForShoot();
-        // PEDRO
-        /*
-        follower.manual(
-                -gamepad1.left_stick_y,
-                gamepad1.left_stick_x,
-                gamepad1.right_stick_x
-        );
-        follower.update();
-         */
+
 
         //SHOOTER - GAMEPAD 1 RIGHT TRIGGER
         if (gamepad2.right_trigger > 0.75) {

@@ -18,8 +18,8 @@ public class ShooterPIDTest extends OpMode {
 
     Servo pitchServo;
 
-    public static double fShooting = 0;
-    public static double pShooting = 0;
+    public static double fShooting = 13;
+    public static double pShooting = 155;
     public static double iShooting = 0;
     public static double dShooting = 0;
 
@@ -29,7 +29,7 @@ public class ShooterPIDTest extends OpMode {
 
 
     // TODO: FIND THIS VALUE
-    public static double CUSTOM_TARGET_VELOCITY = 000;
+    public static double CUSTOM_TARGET_VELOCITY = 950;
     public static double curTargetVelocity = 0;
     public static double SHOOTER_TOLERANCE = 50;
 

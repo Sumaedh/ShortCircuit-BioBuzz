@@ -9,16 +9,16 @@ import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 public class Shooter {
     DcMotorEx leftShootingMotor, rightShootingMotor;
 
-    public double fShooting = 25.5;
+    public double fShooting = 19.5;
     public double pShooting = 180;
     public double iShooting = 0;
     public double dShooting = 0;
 
 
     // TODO: FIND THIS VALUE
-    public double CUSTOM_TARGET_VELOCITY = 965;
+    public double CUSTOM_TARGET_VELOCITY = 920;
     public double curTargetVelocity = 0;
-    public double SHOOTER_TOLERANCE = 50;
+    public double SHOOTER_TOLERANCE = 40;
 
 
     private void applyShooterPIDF() {
