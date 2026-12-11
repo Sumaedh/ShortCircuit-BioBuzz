@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@TeleOp(name = "TeleopMeet2")
+@TeleOp(name = "TeleopMeet2 when you dont do auto")
 public class TeleopMeet2 extends OpMode {
     Drivetrain dt = new Drivetrain();
     IntakeTransferArm ita = new IntakeTransferArm();

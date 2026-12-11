@@ -1,4 +1,6 @@
 package org.firstinspires.ftc.teamcode.pedro;
+
+import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.instant;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
 import static com.pedropathing.ivy.commands.Commands.waitUntil;
@@ -6,24 +8,26 @@ import static com.pedropathing.ivy.groups.Groups.parallel;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
-import com.pedropathing.ivy.Scheduler;
-import static com.pedropathing.ivy.Scheduler.schedule;
 import com.pedropathing.api.Paths;
-
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
+import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.IntakeTransferArm;
+import org.firstinspires.ftc.teamcode.OpModeStorageBlue;
+import org.firstinspires.ftc.teamcode.OpModeStorageRed;
 import org.firstinspires.ftc.teamcode.Pitch;
 import org.firstinspires.ftc.teamcode.Shooter;
 
+
 @Autonomous
-public class SafeAuto extends OpMode {
+public class LeaveAutoRed extends OpMode{
+
     private Follower follower;
 
     IntakeTransferArm ita = new IntakeTransferArm();
@@ -31,9 +35,9 @@ public class SafeAuto extends OpMode {
     Pitch pitch = new Pitch();
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(80.78, 135.2169, 90);
-    private final Pose path1 = poseFactory.of(10.5781, 116.9078, 180);
-    private final Pose path1Control1 = poseFactory.of(44.4673, 100.6494, 0);
+    private final Pose start = poseFactory.of(82.7918, 6.0483, 90);
+    private final Pose path1 = poseFactory.of(131.7624, 25.3542, 180);
+    private final Pose path1Control1 = poseFactory.of(95.6761, 34.6629, 0);
 
     public Path path1() {
         return Paths.curve(start, path1Control1, path1).linear(start, path1);
@@ -41,15 +45,8 @@ public class SafeAuto extends OpMode {
 
     public Command autoRoutine() {
         return sequential(
-                pause(5000),
+                pitchPosition,
                 armUp,
-                activateShooter,
-                waitForShooter,
-                continueShoot,
-                pause(500),
-                transferToShoot,
-                pause(1000),
-                dectivateShooter,
                 stopShoot,
                 follow(follower, path1())
         );
@@ -89,6 +86,9 @@ public class SafeAuto extends OpMode {
 
     Command stopShoot =
             instant(() -> ita.stopShoot());
+
+    Command pitchPosition =
+            instant(() -> pitch.pitchForShoot());
 
     // SHOOTER
     Command activateShooter =
@@ -133,5 +133,15 @@ public class SafeAuto extends OpMode {
         shooter.PIDFShootingLoop();
         telemetry.addData("Follower Mode", follower.mode());
         telemetry.update();
+    }
+
+    @Override
+    public void stop() {
+        Pose endPose = follower.pose();
+
+        OpModeStorageRed.autonomousEndPose = PoseFactory.radians()
+                .mirrorX(70.5)
+                .mirrorY(70.5)
+                .of(endPose.x(), endPose.y(), endPose.heading());
     }
 }

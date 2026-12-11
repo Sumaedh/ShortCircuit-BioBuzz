@@ -18,23 +18,23 @@ public class OdometryTest extends OpMode {
     private Follower follower;
     private PIDController controller;
 
-    private static double kP = 0.0;
+    private static double kP = 0.4;
     private static double kI = 0.0;
-    private static double kD = 0.0;
-    private static double kS = 0.0;
+    private static double kD = 0.01;
+    private static double kS = 0.1;
     private double tolerance = Math.toRadians(1);
 
     @Override
     public void init() {
         follower = Constants.create(hardwareMap);
-        follower.setPose(new Pose(84, 135, Math.toRadians(270)));
+        follower.setPose(new Pose(83.9226, 135.5326, Math.toRadians(270)));
         controller = new PIDController(kP, kI, kD);
     }
 
     @Override
     public void loop() {
         Pose pose = follower.pose();
-        double turn = gamepad1.right_stick_x;
+        double turn = -gamepad1.right_stick_x;
 
         if (gamepad1.right_trigger > 0.75) {
             double targetX = 84;
@@ -50,20 +50,17 @@ public class OdometryTest extends OpMode {
             if (Math.abs(error) < tolerance) {
                 turn = 0;
             } else {
-                turn = Range.clip(controller.calculate(0, error) + kS * Math.signum(error), -0.7, 0.7);
-            }
+                turn = Range.clip(controller.calculate(-error, 0.0) + kS * Math.signum(error), -0.7, 0.7);            }
             telemetry.addData("Error deg", Math.toDegrees(error));
         } else {
-            controller.reset();
+            controller.setPID(0,0,0);
         }
 
-        ManualDrive.driveOrHold(
-                follower,
+        follower.manual(
                 -gamepad1.left_stick_y,
-                gamepad1.left_stick_x,
+                -gamepad1.left_stick_x,
                 turn
         );
-
         follower.update();
 
         telemetry.addData("X", pose.x());
